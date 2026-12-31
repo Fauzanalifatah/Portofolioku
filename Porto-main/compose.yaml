@@ -1,0 +1,70 @@
+services:
+  db:
+    image: mysql:8.4
+    restart: unless-stopped
+    environment:
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-portfolio}
+      MYSQL_USER: ${MYSQL_USER:-portfolio_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-portfolio_local_password}
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root_local_password}
+    volumes:
+      - mysql_data:/var/lib/mysql
+    ports:
+      - "${MYSQL_HOST_PORT:-3307}:3306"
+    healthcheck:
+      test: ["CMD-SHELL", "mysqladmin ping -h localhost -uroot -p$$MYSQL_ROOT_PASSWORD --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  web:
+    build: .
+    restart: unless-stopped
+    environment:
+      DJANGO_SECRET_KEY: ${DJANGO_SECRET_KEY:-django-insecure-local-only-change-before-deploying}
+      DEBUG: ${DEBUG:-1}
+      ALLOWED_HOSTS: ${ALLOWED_HOSTS:-localhost,127.0.0.1}
+      MYSQL_DATABASE: ${MYSQL_DATABASE:-portfolio}
+      MYSQL_USER: ${MYSQL_USER:-portfolio_user}
+      MYSQL_PASSWORD: ${MYSQL_PASSWORD:-portfolio_local_password}
+      MYSQL_HOST: db
+      MYSQL_PORT: 3306
+    ports:
+      - "${APP_HOST_PORT:-8000}:8000"
+    volumes:
+      - type: volume
+        source: blogger_data
+        target: /app/media/site/blog
+      - type: volume
+        source: profile_data
+        target: /app/media/site/profile
+      - type: volume
+        source: articles_data
+        target: /app/media/site/articles
+      - type: volume
+        source: background_data
+        target: /app/media/site/background
+      - type: volume
+        source: education_data
+        target: /app/media/site/education
+      - type: volume
+        source: music_data
+        target: /app/media/site/music
+      - type: volume
+        source: portfolio_data
+        target: /app/media/site/portfolio
+      - static_data:/app/staticfiles
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  mysql_data:
+  blogger_data:
+  profile_data:
+  articles_data:
+  background_data:
+  education_data:
+  music_data:
+  portfolio_data:
+  static_data:

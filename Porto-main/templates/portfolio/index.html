@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }} — Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'portfolio/style.css' %}">
+    <!-- GSAP Library -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <!-- Background Music -->
+    <audio id="bgMusic" loop autoplay>
+        <source src="media/site/music/Januari - Glenn Fredly _ Piano Karaoke by Andre Panggabean [CrjMFdYOiwc].mp3" type="audio/mpeg">
+    </audio>
+
+    <!-- Music Control Button -->
+    <button class="music-toggle-btn muted" id="musicToggleBtn" title="Matikan/Nyalakan Musik" aria-label="Matikan atau nyalakan musik">
+        <i class="fas fa-volume-mute" id="musicIcon"></i>
+    </button>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" aria-hidden="true">
+        <div class="loader-container">
+            <div class="loader">
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+                <div class="loader-ring"></div>
+            </div>
+            <div class="loading-text">{{ site_profile.brand_name|cut:"." }}<span>.</span></div>
+            <div class="loading-subtext">Menyiapkan portofolio...</div>
+        </div>
+    </div>
+
+    <!-- Floating Pill Header/Navigation -->
+    <header class="header">
+        <nav class="navbar" aria-label="Navigasi utama">
+            <a href="#home" class="logo">{{ site_profile.brand_name|cut:"." }}<span>.</span></a>
+            <ul class="nav-menu">
+                {% for item in navigation_items %}
+                    <li><a href="#{{ item.section }}" class="nav-link{% if forloop.first %} active{% endif %}">{{ item.label }}</a></li>
+                {% endfor %}
+            </ul>
+            <div class="nav-actions">
+                <span class="nav-divider" aria-hidden="true"></span>
+                <a href="mailto:{{ site_profile.contact_email }}" class="nav-cta">
+                    <i class="far fa-paper-plane"></i>
+                    <span>Hubungi Saya</span>
+                </a>
+                <button type="button" class="hamburger" aria-label="Buka menu navigasi" aria-expanded="false">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </nav>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="home" class="hero">
+        <!-- Ambient Organic Background Waves & Dot Grid -->
+        <div class="hero-bg-decor" aria-hidden="true">
+            <svg class="hero-wave hero-wave-left" viewBox="0 0 420 260" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M-40 40C40 15 95 95 180 120C275 148 345 195 410 265H-40V40Z" fill="#FCEAB8" fill-opacity="0.55"/>
+                <path d="M-40 115C30 95 110 150 190 190C255 222 300 245 340 270H-40V115Z" fill="#F9D978" fill-opacity="0.45"/>
+            </svg>
+            <svg class="hero-wave hero-wave-right" viewBox="0 0 520 280" fill="none" xmlns="http://www.w3.org/2000/svg">
+                <path d="M540 20C430 45 370 125 270 155C170 185 85 215 10 290H540V20Z" fill="#FCEAB8" fill-opacity="0.55"/>
+                <path d="M540 115C445 145 350 195 240 230C165 254 110 275 65 295H540V115Z" fill="#F9D978" fill-opacity="0.48"/>
+            </svg>
+            <div class="hero-dot-grid" data-parallax="0.04"></div>
+        </div>
+
+        <div class="container hero-container">
+            <div class="hero-grid">
+                <!-- Left Column: Intro & CTA -->
+                <div class="hero-content">
+                    <div class="hero-eyebrow">
+                        <span class="eyebrow-bar" aria-hidden="true"></span>
+                        <span>{{ site_profile.hero_eyebrow }}</span>
+                    </div>
+
+                    <h1 class="hero-title">
+                        <span class="hero-name-first">{{ site_profile.hero_first_name }}</span>
+                        <span class="hero-name-last">{{ site_profile.hero_last_name }}</span>
+                    </h1>
+
+                    <div class="hero-edu-badge">
+                        <i class="fas fa-graduation-cap" aria-hidden="true"></i>
+                        <span>{{ site_profile.hero_badge_program }}</span>
+                        <span class="badge-sep" aria-hidden="true">|</span>
+                        <span>{{ site_profile.hero_badge_institution }}</span>
+                    </div>
+
+                    <p class="hero-description">{{ site_profile.hero_bio }}</p>
+
+                    <div class="hero-buttons">
+                        <a href="#portfolio" class="hero-btn primary">
+                            <i class="fas fa-laptop" aria-hidden="true"></i>
+                            <span>{{ site_profile.hero_cta_label }}</span>
+                            <i class="fas fa-arrow-right btn-arrow" aria-hidden="true"></i>
+                        </a>
+                        {% if site_profile.cv_file %}
+                            <a href="{{ site_profile.cv_file.url }}" download class="hero-btn secondary">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                <span>{{ site_profile.cv_button_label }}</span>
+                            </a>
+                        {% else %}
+                            <button type="button" class="hero-btn secondary" id="openCvModalBtn">
+                                <i class="fas fa-download" aria-hidden="true"></i>
+                                <span>{{ site_profile.cv_button_label }}</span>
+                            </button>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Right Column: Portrait & Golden Halo -->
+                <div class="hero-visual">
+                    <div class="portrait-stage" id="portraitStage">
+                        <div class="portrait-halo-outer" aria-hidden="true"></div>
+                        <div class="portrait-circle" aria-hidden="true"></div>
+                        <svg class="portrait-arcs" viewBox="0 0 480 480" fill="none" aria-hidden="true">
+                            <path class="arc-line arc-one" d="M84 148C108 98 152 62 206 48" stroke="#F5C033" stroke-width="3" stroke-linecap="round"/>
+                            <path class="arc-line arc-two" d="M402 318C382 368 342 406 290 426" stroke="#F5C033" stroke-width="3" stroke-linecap="round"/>
+                            <circle cx="420" cy="145" r="5" fill="#FAD04C"/>
+                            <circle cx="64" cy="316" r="4" fill="#F5B81D" fill-opacity="0.65"/>
+                        </svg>
+                        <div class="portrait-figure-wrap">
+                            {% if site_profile.hero_portrait %}
+                                <img src="{{ site_profile.hero_portrait.url }}" alt="{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }}" class="hero-portrait-img">
+                            {% else %}
+                                <img src="{% static 'portfolio/hero-portrait.png' %}" alt="{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }}" class="hero-portrait-img">
+                            {% endif %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Bottom 4-Card Feature Bar -->
+            {% if highlights %}
+                <div class="hero-services-bar" role="list" aria-label="Bidang keahlian utama">
+                    {% for item in highlights %}
+                        <a href="{{ item.target_section }}" class="service-pill" role="listitem">
+                            <div class="service-icon-box">
+                                <i class="{{ item.icon_class }}" aria-hidden="true"></i>
+                            </div>
+                            <div class="service-text">
+                                <h3>{{ item.title }}</h3>
+                                <p>{{ item.subtitle }}</p>
+                            </div>
+                        </a>
+                    {% endfor %}
+                </div>
+            {% endif %}
+
+            <!-- Scroll Down Indicator -->
+            <a href="#about" class="scroll-indicator" aria-label="Gulir ke bawah ke bagian Tentang">
+                <span class="mouse-icon" aria-hidden="true">
+                    <span class="mouse-wheel"></span>
+                </span>
+                <span class="scroll-text">Gulir ke bawah</span>
+                <i class="fas fa-chevron-down scroll-chevron" aria-hidden="true"></i>
+            </a>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="about">
+        <div class="container">
+            <div class="section-heading-wrap">
+                <span class="section-kicker">{{ site_profile.about_kicker }}</span>
+                <h2 class="section-title">{{ site_profile.about_title }}</h2>
+            </div>
+            <div class="about-content">
+                <div class="about-image">
+                    <div class="about-image-frame">
+                        {% if site_profile.about_image %}
+                            <img src="{{ site_profile.about_image.url }}" alt="{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }}">
+                        {% else %}
+                            <img src="media/site/profile/Me.jpeg" alt="{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }}">
+                        {% endif %}
+                    </div>
+                </div>
+                <div class="about-text">
+                    <h3 id="splitTextHeading" class="split-text-heading">{{ site_profile.about_heading }}</h3>
+                    {% for paragraph in site_profile.about_paragraphs %}
+                        <p>{{ paragraph }}</p>
+                    {% endfor %}
+                    <div class="about-stats">
+                        {% if site_profile.instagram_url %}
+                            <a href="{{ site_profile.instagram_url }}" target="_blank" rel="noopener" class="stat stat-link">
+                                <i class="fab fa-instagram"></i>
+                                <div class="stat-label">Instagram</div>
+                            </a>
+                        {% endif %}
+                        {% if site_profile.github_url %}
+                            <a href="{{ site_profile.github_url }}" target="_blank" rel="noopener" class="stat stat-link">
+                                <i class="fab fa-github"></i>
+                                <div class="stat-label">GitHub</div>
+                            </a>
+                        {% endif %}
+                        {% if site_profile.tiktok_url %}
+                            <a href="{{ site_profile.tiktok_url }}" target="_blank" rel="noopener" class="stat stat-link">
+                                <i class="fab fa-tiktok"></i>
+                                <div class="stat-label">TikTok</div>
+                            </a>
+                        {% endif %}
+                        {% if site_profile.linkedin_url %}
+                            <a href="{{ site_profile.linkedin_url }}" target="_blank" rel="noopener" class="stat stat-link">
+                                <i class="fab fa-linkedin"></i>
+                                <div class="stat-label">LinkedIn</div>
+                            </a>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Skills & Education Section -->
+    <section id="skills-education" class="skills-education">
+        <div class="container">
+            <div class="section-heading-wrap">
+                <span class="section-kicker">Kompetensi &amp; Latar Belakang</span>
+                <h2 class="section-title">Keterampilan &amp; Pendidikan</h2>
+            </div>
+            <div class="skills-education-grid">
+                <!-- Web Development & Digital Skills -->
+                <div class="skills-box">
+                    <div class="box-header">
+                        <div class="box-icon-wrap">
+                            <i class="fas fa-code"></i>
+                        </div>
+                        <h3>Web Development &amp; Digital</h3>
+                    </div>
+                    <div class="skills-list">
+                        {% for skill in core_skills %}
+                            <div class="skill-icon-item">
+                                <i class="{{ skill.icon_class }}"{% if skill.icon_color %} style="color: {{ skill.icon_color }};"{% endif %}></i>
+                                <p>{{ skill.name }}</p>
+                            </div>
+                        {% endfor %}
+                    </div>
+                    {% if focus_tags %}
+                        <div class="skill-focus-tags">
+                            {% for tag in focus_tags %}
+                                <span class="focus-tag"><i class="{{ tag.icon_class }}"{% if tag.icon_color %} style="color: {{ tag.icon_color }};"{% endif %}></i> {{ tag.name }}</span>
+                            {% endfor %}
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Education -->
+                <div class="education-box">
+                    <div class="box-header">
+                        <div class="box-icon-wrap">
+                            <i class="fas fa-graduation-cap"></i>
+                        </div>
+                        <h3>Pendidikan</h3>
+                    </div>
+                    <div class="education-list">
+                        {% for edu in educations %}
+                            <div class="education-item">
+                                {% if edu.get_logo_url %}
+                                    <div class="education-logo">
+                                        <img src="{{ edu.get_logo_url }}" alt="Logo {{ edu.institution }}">
+                                    </div>
+                                {% endif %}
+                                <div class="education-content">
+                                    <div class="education-year">{{ edu.period }}</div>
+                                    <h4>{{ edu.institution }}</h4>
+                                    {% if edu.program %}<p>{{ edu.program }}</p>{% endif %}
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Portfolio Section -->
+    <section id="portfolio" class="portfolio">
+        <div class="container">
+            <div class="section-heading-wrap">
+                <span class="section-kicker">Karya &amp; Prestasi</span>
+                <h2 class="section-title">Proyek &amp; Pencapaian</h2>
+            </div>
+            <p class="portfolio-intro">Berikut adalah beberapa proyek, karya digital, serta pencapaian yang telah saya kerjakan.</p>
+            <div class="portfolio-filters">
+                <button class="portfolio-filter-btn active" data-portfolio-filter="all">Semua</button>
+                <button class="portfolio-filter-btn" data-portfolio-filter="web">Portofolio</button>
+                <button class="portfolio-filter-btn" data-portfolio-filter="penghargaan">Pencapaian &amp; Galeri</button>
+            </div>
+            <div class="portfolio-grid">
+                {% for item in portfolios %}
+                    <div class="portfolio-item" data-portfolio-category="{{ item.category }}">
+                        <div class="portfolio-card">
+                            <div class="portfolio-image">
+                                {% if item.get_image_url %}
+                                    <img src="{{ item.get_image_url }}" alt="{{ item.title }}">
+                                {% endif %}
+                                <span class="portfolio-badge">{{ item.badge }}</span>
+                            </div>
+                            <div class="portfolio-content">
+                                <div class="portfolio-meta">
+                                    <span class="portfolio-date"><i class="far fa-calendar"></i> {{ item.date_label }}</span>
+                                </div>
+                                <h3 class="portfolio-title">{{ item.title }}</h3>
+                                <div class="portfolio-footer">
+                                    <button class="read-more-btn" onclick="openPortfolioDetail('{{ item.pk }}')">Baca Selengkapnya <i class="fas fa-arrow-right"></i></button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Section -->
+    <section id="blog" class="blog">
+        <div class="container">
+            <div class="section-heading-wrap">
+                <span class="section-kicker">Tulisan &amp; Catatan</span>
+                <h2 class="section-title">Blog</h2>
+            </div>
+            <div class="blog-grid-container">
+                <div class="blog-grid" id="blogGrid">
+                    {% for post in blogs %}
+                        <div class="blog-item">
+                            {% if post.get_image_url %}
+                                <div class="blog-image">
+                                    <img src="{{ post.get_image_url }}" alt="{{ post.title }}">
+                                </div>
+                            {% endif %}
+                            <div class="blog-content">
+                                <h3 class="blog-title">{{ post.title }}</h3>
+                                <p class="blog-excerpt">{{ post.excerpt }}</p>
+                                <div class="blog-meta">
+                                    <span class="blog-date"><i class="far fa-calendar"></i> {{ post.published_label }}</span>
+                                </div>
+                                <a href="{{ post.external_url }}" target="_blank" rel="noopener" class="blog-read-more">Baca Selengkapnya <i class="fas fa-arrow-right"></i></a>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer-inner">
+            <div class="footer-brand">{{ site_profile.brand_name|cut:"." }}<span>.</span></div>
+            <p>{{ site_profile.footer_text }}</p>
+        </div>
+    </footer>
+
+    <!-- Portfolio Detail Modal -->
+    <div id="detailModal" class="detail-modal">
+        <div class="detail-modal-content">
+            <span class="detail-modal-close" onclick="closeDetailModal()">&times;</span>
+            <div class="detail-header">
+                <span class="detail-badge" id="detailBadge">WEB DESIGN</span>
+                <img id="detailImage" src="" alt="Detail Image">
+            </div>
+            <div class="detail-body">
+                <h2 id="detailTitle"></h2>
+                <div class="detail-meta">
+                    <span id="detailDate"><i class="far fa-calendar"></i></span>
+                </div>
+                <div class="detail-content" id="detailContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- CV Preview Modal (Fallback when no PDF file uploaded yet) -->
+    <div id="cvModal" class="detail-modal" aria-hidden="true">
+        <div class="detail-modal-content cv-modal-content">
+            <span class="detail-modal-close cv-modal-close" id="closeCvModalBtn">&times;</span>
+            <div class="cv-sheet">
+                <div class="cv-header">
+                    <div>
+                        <span class="cv-tag">Curriculum Vitae</span>
+                        <h2>{{ site_profile.hero_first_name }} {{ site_profile.hero_last_name }}</h2>
+                        <p class="cv-role">{{ site_profile.hero_badge_program }} — {{ site_profile.hero_badge_institution }}</p>
+                    </div>
+                    <button type="button" class="hero-btn primary cv-print-btn" id="printCvBtn">
+                        <i class="fas fa-print"></i>
+                        <span>Cetak / Simpan PDF</span>
+                    </button>
+                </div>
+                <div class="cv-grid">
+                    <div class="cv-block">
+                        <h4><i class="fas fa-user"></i> Ringkasan</h4>
+                        <p>{{ site_profile.hero_bio }}</p>
+                    </div>
+                    <div class="cv-block">
+                        <h4><i class="fas fa-graduation-cap"></i> Pendidikan</h4>
+                        <ul>
+                            {% for edu in educations %}
+                                <li><strong>{{ edu.period }}:</strong> {{ edu.institution }}{% if edu.program %} — {{ edu.program }}{% endif %}</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                    <div class="cv-block">
+                        <h4><i class="fas fa-tools"></i> Keahlian Utama</h4>
+                        <div class="cv-chips">
+                            {% for skill in core_skills %}<span>{{ skill.name }}</span>{% endfor %}
+                            {% for tag in focus_tags %}<span>{{ tag.name }}</span>{% endfor %}
+                        </div>
+                    </div>
+                    <div class="cv-block">
+                        <h4><i class="fas fa-trophy"></i> Proyek &amp; Pencapaian</h4>
+                        <ul>
+                            {% for item in portfolios %}
+                                <li>{{ item.title }} ({{ item.date_label }})</li>
+                            {% endfor %}
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    {{ portfolio_modal_data|json_script:"portfolioModalData" }}
+    <script src="{% static 'portfolio/script.js' %}"></script>
+</body>
+</html>

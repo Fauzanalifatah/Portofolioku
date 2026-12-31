@@ -1,0 +1,868 @@
+{% load static %}
+<!doctype html>
+<html lang="id">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#FAF6EC">
+    <title>Dashboard Admin | FA. Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="{% static 'assets/dashboard.css' %}">
+</head>
+<body>
+    <div class="dashboard-shell">
+        <aside class="sidebar">
+            <a class="brand" href="/" aria-label="Kembali ke situs FA.">
+                <span class="brand-mark">FA<span>.</span></span>
+                <span class="brand-text">
+                    Fauzan<span class="brand-accent">Admin</span>
+                    <small>DASHBOARD PORTOFOLIO</small>
+                </span>
+            </a>
+
+            <div class="sidebar-label">KONTEN WEBSITE</div>
+            <nav class="side-nav" aria-label="Navigasi dashboard">
+                <a class="side-link active" href="#overview">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+                    </span>
+                    <span>Ringkasan</span>
+                </a>
+                <a class="side-link" href="#beranda-cv">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9.5"/><path d="M9 21v-6h6v6"/></svg>
+                    </span>
+                    <span>Beranda &amp; CV</span>
+                </a>
+                <a class="side-link" href="#tentang">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 20a8 8 0 0 1 16 0"/></svg>
+                    </span>
+                    <span>Tentang &amp; Sosmed</span>
+                </a>
+                <a class="side-link" href="#skills-edu">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M22 10 12 5 2 10l10 5 10-5Z"/><path d="M6 12.5V17c0 1.66 2.69 3 6 3s6-1.34 6-3v-4.5"/></svg>
+                    </span>
+                    <span>Skill &amp; Pendidikan</span>
+                </a>
+                <a class="side-link" href="#proyek">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M3 13h18"/></svg>
+                    </span>
+                    <span>Proyek &amp; Prestasi</span>
+                </a>
+                <a class="side-link" href="#blog-admin">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                    </span>
+                    <span>Blog</span>
+                </a>
+
+                <div class="sidebar-label sidebar-sub">PENGATURAN &amp; MEDIA</div>
+                <a class="side-link" href="#navigation">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+                    </span>
+                    <span>Menu situs</span>
+                </a>
+                <a class="side-link" href="#library">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                    </span>
+                    <span>Media &amp; Aset</span>
+                </a>
+                <a class="side-link" href="{% url 'admin:assets_managedasset_changelist' %}">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h.08a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v.08a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+                    </span>
+                    <span>Kelola data</span>
+                </a>
+            </nav>
+
+            <div class="sidebar-bottom">
+                <div class="online-mark"><span></span>Dashboard aktif</div>
+                <a class="side-link public-link" href="/" target="_blank" rel="noopener">
+                    <span class="nav-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                    </span>
+                    <span>Lihat situs</span>
+                </a>
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button class="logout-button" type="submit">
+                        <span class="nav-icon" aria-hidden="true">
+                            <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><polyline points="16 17 21 12 16 7"/><line x1="21" y1="12" x2="9" y2="12"/></svg>
+                        </span>
+                        <span>Keluar</span>
+                    </button>
+                </form>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <header class="topbar">
+                <div class="breadcrumb">Workspace <span>/</span> Dashboard Konten</div>
+                <div class="profile-chip">
+                    <span class="avatar">{{ request.user.username|first|upper }}</span>
+                    <span class="profile-name">{{ request.user.get_full_name|default:request.user.username }}<small>Administrator</small></span>
+                </div>
+            </header>
+
+            <div class="content-wrap" id="overview">
+                <section class="welcome-row">
+                    <div>
+                        <p class="eyebrow">RUANG KERJA ADMIN</p>
+                        <h1>Selamat datang, {{ request.user.first_name|default:request.user.username }}</h1>
+                        <p class="subheading">Kelola seluruh isi website—Beranda, file CV, Tentang, Keterampilan, Pendidikan, Proyek, Blog, hingga Menu &amp; Media—dari satu tempat.</p>
+                    </div>
+                    <div class="welcome-actions">
+                        <a class="button button-outline" href="/" target="_blank" rel="noopener">
+                            <span>Lihat situs</span>
+                            <svg class="btn-svg" viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><path d="M15 3h6v6"/><path d="M10 14 21 3"/></svg>
+                        </a>
+                        <a class="button button-primary" href="#beranda-cv">
+                            <svg class="btn-svg" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+                            <span>Kelola CV</span>
+                        </a>
+                    </div>
+                </section>
+
+                {% if messages %}
+                    <div class="messages" role="status">
+                        {% for message in messages %}<p class="message {{ message.tags }}">{{ message }}</p>{% endfor %}
+                    </div>
+                {% endif %}
+
+                <!-- Overview Stats -->
+                <section class="stats-grid" aria-label="Statistik situs">
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Menu aktif</span>
+                            <span class="stat-icon amber">
+                                <svg viewBox="0 0 24 24"><path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h10"/></svg>
+                            </span>
+                        </div>
+                        <strong>{{ visible_navigation_count }}</strong>
+                        <small>Bagian tampil di navigasi</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Proyek &amp; Prestasi</span>
+                            <span class="stat-icon amber">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                            </span>
+                        </div>
+                        <strong>{{ portfolios|length }}</strong>
+                        <small>Kartu portofolio tampil</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Artikel Blog</span>
+                            <span class="stat-icon soft-slate">
+                                <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg>
+                            </span>
+                        </div>
+                        <strong>{{ blogs|length }}</strong>
+                        <small>Artikel di halaman depan</small>
+                    </article>
+                    <article class="stat-card">
+                        <div class="stat-top">
+                            <span>Status CV</span>
+                            <span class="stat-icon mint">
+                                <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8Z"/><polyline points="14 2 14 8 20 8"/></svg>
+                            </span>
+                        </div>
+                        <strong class="status-text">{% if site_profile.cv_file %}File Terunggah{% else %}Ringkasan Modal{% endif %}</strong>
+                        <small>{% if site_profile.cv_file %}Siap diunduh pengunjung{% else %}Belum ada file PDF/DOCX{% endif %}</small>
+                    </article>
+                    <article class="stat-card status-card">
+                        <div class="stat-top">
+                            <span>Aset &amp; File</span>
+                            <span class="stat-icon soft-slate">
+                                <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg>
+                            </span>
+                        </div>
+                        <strong>{{ portfolio_file_count }}</strong>
+                        <small>{{ managed_asset_count }} gambar terkelola</small>
+                    </article>
+                </section>
+
+                <!-- 1. BERANDA & CV -->
+                <section class="section-panel panel-spacer" id="beranda-cv">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">BAGIAN 1 · BERANDA &amp; UNDUH CV</p>
+                            <h2>Hero Landing Page &amp; File CV</h2>
+                        </div>
+                        <span class="section-note">Perubahan langsung tampil di halaman utama</span>
+                    </div>
+                    <p class="panel-description">Ubah nama, badge kampus, bio hero, email tombol Hubungi Saya, unggah file CV (PDF/DOCX) untuk tombol Unduh CV, atau ganti foto potret hero.</p>
+
+                    <form method="post" enctype="multipart/form-data" class="cms-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="save_hero_cv">
+                        <div class="cms-grid-3">
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.brand_name.id_for_label }}">Logo Brand</label>
+                                {{ hero_cv_form.brand_name }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_eyebrow.id_for_label }}">Teks Pembuka</label>
+                                {{ hero_cv_form.hero_eyebrow }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.contact_email.id_for_label }}">Email CTA (Hubungi Saya)</label>
+                                {{ hero_cv_form.contact_email }}
+                            </div>
+                        </div>
+                        <div class="cms-grid-2">
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_first_name.id_for_label }}">Nama Baris 1 (Hitam)</label>
+                                {{ hero_cv_form.hero_first_name }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_last_name.id_for_label }}">Nama Baris 2 (Emas)</label>
+                                {{ hero_cv_form.hero_last_name }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_badge_program.id_for_label }}">Badge Program Studi</label>
+                                {{ hero_cv_form.hero_badge_program }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_badge_institution.id_for_label }}">Badge Kampus</label>
+                                {{ hero_cv_form.hero_badge_institution }}
+                            </div>
+                        </div>
+                        <div class="cms-field">
+                            <label for="{{ hero_cv_form.hero_bio.id_for_label }}">Deskripsi Singkat Hero</label>
+                            {{ hero_cv_form.hero_bio }}
+                        </div>
+                        <div class="cms-grid-2">
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.hero_cta_label.id_for_label }}">Teks Tombol Utama</label>
+                                {{ hero_cv_form.hero_cta_label }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ hero_cv_form.cv_button_label.id_for_label }}">Teks Tombol CV</label>
+                                {{ hero_cv_form.cv_button_label }}
+                            </div>
+                        </div>
+
+                        <div class="cms-grid-2">
+                            <div class="cms-upload-box">
+                                <label for="{{ hero_cv_form.cv_file.id_for_label }}">File CV (PDF, DOC, DOCX · maks. 10 MB)</label>
+                                <input type="file" name="{{ hero_cv_form.cv_file.html_name }}" id="{{ hero_cv_form.cv_file.id_for_label }}" accept=".pdf,.doc,.docx">
+                                {% for error in hero_cv_form.cv_file.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                {% if site_profile.cv_file %}
+                                    <div class="current-file-pill">
+                                        <a href="{{ site_profile.cv_file.url }}" target="_blank" rel="noopener">Lihat file CV aktif ↗</a>
+                                    </div>
+                                {% else %}
+                                    <small class="help-hint">Belum ada file diunggah — tombol Unduh CV otomatis membuka modal ringkasan CV yang bisa dicetak PDF.</small>
+                                {% endif %}
+                            </div>
+                            <div class="cms-upload-box">
+                                <label for="{{ hero_cv_form.hero_portrait.id_for_label }}">Ganti Foto Hero (PNG transparan disarankan · maks. 5 MB)</label>
+                                <input type="file" name="{{ hero_cv_form.hero_portrait.html_name }}" id="{{ hero_cv_form.hero_portrait.id_for_label }}" accept="image/*">
+                                {% for error in hero_cv_form.hero_portrait.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                {% if site_profile.hero_portrait %}
+                                    <div class="current-file-pill">
+                                        <a href="{{ site_profile.hero_portrait.url }}" target="_blank" rel="noopener">Lihat foto hero kustom ↗</a>
+                                    </div>
+                                {% else %}
+                                    <small class="help-hint">Saat ini memakai foto blazer kuning transparan bawaan.</small>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <div class="form-actions-bar">
+                            <button type="submit" class="button button-primary">Simpan Beranda &amp; CV →</button>
+                        </div>
+                    </form>
+
+                    {% if site_profile.cv_file or site_profile.hero_portrait %}
+                        <div class="inline-reset-actions">
+                            {% if site_profile.cv_file %}
+                                <form method="post" onsubmit="return confirm('Hapus file CV yang diunggah?')">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete_cv">
+                                    <button type="submit" class="button button-danger-soft">Hapus File CV</button>
+                                </form>
+                            {% endif %}
+                            {% if site_profile.hero_portrait %}
+                                <form method="post" onsubmit="return confirm('Kembalikan foto hero ke bawaan?')">
+                                    {% csrf_token %}
+                                    <input type="hidden" name="action" value="delete_hero_portrait">
+                                    <button type="submit" class="button button-outline">Reset Foto Hero Bawaan</button>
+                                </form>
+                            {% endif %}
+                        </div>
+                    {% endif %}
+
+                    <!-- 4 Kartu Keahlian Utama di Bawah Hero -->
+                    <div class="subpanel-divider">
+                        <h3>4 Kartu Keahlian Utama (Bar Bawah Hero)</h3>
+                        <form method="post" class="navigation-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save_highlights">
+                            {{ highlight_formset.management_form }}
+                            <div class="navigation-table-wrap">
+                                <div class="navigation-table-head highlight-head">
+                                    <span>JUDUL</span><span>DESKRIPSI SINGKAT</span><span>IKON</span><span>TUJUAN LINK</span><span>URUTAN</span>
+                                </div>
+                                {% for h_form in highlight_formset %}
+                                    <div class="navigation-row highlight-row">
+                                        {{ h_form.id }}
+                                        <div class="menu-field">{{ h_form.title }}</div>
+                                        <div class="menu-field">{{ h_form.subtitle }}</div>
+                                        <div class="menu-field">{{ h_form.icon_class }}</div>
+                                        <div class="menu-field">{{ h_form.target_section }}</div>
+                                        <div class="menu-field menu-order-field">{{ h_form.position }}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                            <div class="navigation-footer">
+                                <span>Contoh kelas ikon FontAwesome: <code>fas fa-code</code>, <code>fas fa-chart-bar</code>, <code>fas fa-layer-group</code>.</span>
+                                <button type="submit" class="button button-primary">Simpan 4 Kartu →</button>
+                            </div>
+                        </form>
+                    </div>
+                </section>
+
+                <!-- 2. TENTANG & SOSIAL MEDIA -->
+                <section class="section-panel panel-spacer" id="tentang">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">BAGIAN 2 · TENTANG SAYA &amp; SOSIAL MEDIA</p>
+                            <h2>Tentang Saya, Sosial Media &amp; Footer</h2>
+                        </div>
+                    </div>
+                    <p class="panel-description">Atur cerita profil, foto bagian Tentang Saya, tautan Instagram/GitHub/TikTok/LinkedIn, serta teks hak cipta di footer.</p>
+                    <form method="post" enctype="multipart/form-data" class="cms-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="save_about">
+                        <div class="cms-grid-3">
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.about_kicker.id_for_label }}">Kicker Bagian</label>
+                                {{ about_social_form.about_kicker }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.about_title.id_for_label }}">Judul Bagian</label>
+                                {{ about_social_form.about_title }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.about_heading.id_for_label }}">Subjudul Animasi</label>
+                                {{ about_social_form.about_heading }}
+                            </div>
+                        </div>
+                        <div class="cms-field">
+                            <label for="{{ about_social_form.about_body.id_for_label }}">Paragraf Tentang Saya (pisahkan paragraf dengan enter 2x)</label>
+                            {{ about_social_form.about_body }}
+                        </div>
+                        <div class="cms-grid-2">
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.instagram_url.id_for_label }}">Link Instagram</label>
+                                {{ about_social_form.instagram_url }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.github_url.id_for_label }}">Link GitHub</label>
+                                {{ about_social_form.github_url }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.tiktok_url.id_for_label }}">Link TikTok</label>
+                                {{ about_social_form.tiktok_url }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.linkedin_url.id_for_label }}">Link LinkedIn</label>
+                                {{ about_social_form.linkedin_url }}
+                            </div>
+                        </div>
+                        <div class="cms-grid-2">
+                            <div class="cms-upload-box">
+                                <label for="{{ about_social_form.about_image.id_for_label }}">Ganti Foto Tentang Saya (maks. 5 MB)</label>
+                                <input type="file" name="{{ about_social_form.about_image.html_name }}" id="{{ about_social_form.about_image.id_for_label }}" accept="image/*">
+                                {% if site_profile.about_image %}
+                                    <div class="current-file-pill"><a href="{{ site_profile.about_image.url }}" target="_blank" rel="noopener">Lihat foto kustom aktif ↗</a></div>
+                                {% endif %}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ about_social_form.footer_text.id_for_label }}">Teks Footer</label>
+                                {{ about_social_form.footer_text }}
+                            </div>
+                        </div>
+                        <div class="form-actions-bar">
+                            <button type="submit" class="button button-primary">Simpan Tentang &amp; Sosmed →</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 3. KETERAMPILAN & PENDIDIKAN -->
+                <section class="library-layout panel-spacer" id="skills-edu">
+                    <!-- Keterampilan -->
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">BAGIAN 3A · KETERAMPILAN</p><h2>{% if editing_skill %}Edit Keterampilan{% else %}Tambah Keterampilan{% endif %}</h2></div>
+                            {% if editing_skill %}<a class="text-link" href="{% url 'dashboard' %}#skills-edu">Batal edit</a>{% endif %}
+                        </div>
+                        <form method="post" class="cms-form compact-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save_skill">
+                            {% if editing_skill %}<input type="hidden" name="item_id" value="{{ editing_skill.id }}">{% endif %}
+                            <div class="cms-grid-2">
+                                <div class="cms-field">
+                                    <label for="{{ skill_form.name.id_for_label }}">Nama Skill</label>
+                                    {{ skill_form.name }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ skill_form.kind.id_for_label }}">Tampilan</label>
+                                    {{ skill_form.kind }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ skill_form.icon_class.id_for_label }}">Kelas Ikon</label>
+                                    {{ skill_form.icon_class }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ skill_form.position.id_for_label }}">Urutan</label>
+                                    {{ skill_form.position }}
+                                </div>
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ skill_form.icon_color.id_for_label }}">Warna Ikon (Hex)</label>
+                                {{ skill_form.icon_color }}
+                            </div>
+                            <button type="submit" class="button button-primary">{% if editing_skill %}Perbarui Skill{% else %}Tambah Skill{% endif %} →</button>
+                        </form>
+
+                        <div class="crud-list">
+                            {% for skill in skills %}
+                                <div class="crud-row">
+                                    <div>
+                                        <strong>{{ skill.name }}</strong>
+                                        <small>{{ skill.get_kind_display }} · {{ skill.icon_class }} · Urutan {{ skill.position }}</small>
+                                    </div>
+                                    <div class="crud-actions">
+                                        <a class="mini-btn" href="?edit_skill={{ skill.id }}#skills-edu">Edit</a>
+                                        <form method="post" onsubmit="return confirm('Hapus skill {{ skill.name }}?')">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete_skill">
+                                            <input type="hidden" name="item_id" value="{{ skill.id }}">
+                                            <button class="delete-button" type="submit" aria-label="Hapus {{ skill.name }}">
+                                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+
+                    <!-- Pendidikan -->
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">BAGIAN 3B · PENDIDIKAN</p><h2>{% if editing_edu %}Edit Pendidikan{% else %}Tambah Pendidikan{% endif %}</h2></div>
+                            {% if editing_edu %}<a class="text-link" href="{% url 'dashboard' %}#skills-edu">Batal edit</a>{% endif %}
+                        </div>
+                        <form method="post" enctype="multipart/form-data" class="cms-form compact-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save_education">
+                            {% if editing_edu %}<input type="hidden" name="item_id" value="{{ editing_edu.id }}">{% endif %}
+                            <div class="cms-grid-2">
+                                <div class="cms-field">
+                                    <label for="{{ edu_form.period.id_for_label }}">Tahun / Periode</label>
+                                    {{ edu_form.period }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ edu_form.position.id_for_label }}">Urutan</label>
+                                    {{ edu_form.position }}
+                                </div>
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ edu_form.institution.id_for_label }}">Nama Sekolah / Kampus</label>
+                                {{ edu_form.institution }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ edu_form.program.id_for_label }}">Jurusan / Program Studi</label>
+                                {{ edu_form.program }}
+                            </div>
+                            <div class="cms-upload-box">
+                                <label for="{{ edu_form.logo.id_for_label }}">Logo Institusi (opsional · maks. 5 MB)</label>
+                                <input type="file" name="{{ edu_form.logo.html_name }}" id="{{ edu_form.logo.id_for_label }}" accept="image/*">
+                            </div>
+                            <button type="submit" class="button button-primary">{% if editing_edu %}Perbarui Pendidikan{% else %}Tambah Pendidikan{% endif %} →</button>
+                        </form>
+
+                        <div class="crud-list">
+                            {% for edu in educations %}
+                                <div class="crud-row">
+                                    <div>
+                                        <strong>{{ edu.institution }}</strong>
+                                        <small>{{ edu.period }}{% if edu.program %} · {{ edu.program }}{% endif %}</small>
+                                    </div>
+                                    <div class="crud-actions">
+                                        <a class="mini-btn" href="?edit_edu={{ edu.id }}#skills-edu">Edit</a>
+                                        <form method="post" onsubmit="return confirm('Hapus {{ edu.institution }}?')">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete_education">
+                                            <input type="hidden" name="item_id" value="{{ edu.id }}">
+                                            <button class="delete-button" type="submit" aria-label="Hapus {{ edu.institution }}">
+                                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 4. PROYEK & PENCAPAIAN -->
+                <section class="library-layout panel-spacer" id="proyek">
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">BAGIAN 4 · PROYEK &amp; PENCAPAIAN</p><h2>{% if editing_portfolio %}Edit Proyek{% else %}Tambah Proyek / Prestasi{% endif %}</h2></div>
+                            {% if editing_portfolio %}<a class="text-link" href="{% url 'dashboard' %}#proyek">Batal edit</a>{% endif %}
+                        </div>
+                        <form method="post" enctype="multipart/form-data" class="cms-form compact-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save_portfolio">
+                            {% if editing_portfolio %}<input type="hidden" name="item_id" value="{{ editing_portfolio.id }}">{% endif %}
+                            <div class="cms-field">
+                                <label for="{{ portfolio_form.title.id_for_label }}">Judul Proyek / Prestasi</label>
+                                {{ portfolio_form.title }}
+                            </div>
+                            <div class="cms-grid-2">
+                                <div class="cms-field">
+                                    <label for="{{ portfolio_form.category.id_for_label }}">Kategori Filter</label>
+                                    {{ portfolio_form.category }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ portfolio_form.badge.id_for_label }}">Label Badge</label>
+                                    {{ portfolio_form.badge }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ portfolio_form.date_label.id_for_label }}">Tanggal</label>
+                                    {{ portfolio_form.date_label }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ portfolio_form.position.id_for_label }}">Urutan</label>
+                                    {{ portfolio_form.position }}
+                                </div>
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ portfolio_form.project_url.id_for_label }}">Link Proyek (opsional)</label>
+                                {{ portfolio_form.project_url }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ portfolio_form.detail_content.id_for_label }}">Deskripsi Lengkap (Modal Detail)</label>
+                                {{ portfolio_form.detail_content }}
+                            </div>
+                            <div class="cms-upload-box">
+                                <label for="{{ portfolio_form.image.id_for_label }}">Gambar Cover (maks. 5 MB)</label>
+                                <input type="file" name="{{ portfolio_form.image.html_name }}" id="{{ portfolio_form.image.id_for_label }}" accept="image/*">
+                                {% for error in portfolio_form.image.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            </div>
+                            <button type="submit" class="button button-primary">{% if editing_portfolio %}Perbarui Proyek{% else %}Tambah Proyek{% endif %} →</button>
+                        </form>
+                    </div>
+
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">DAFTAR KARYA</p><h2>Item Portofolio Aktif ({{ portfolios|length }})</h2></div>
+                        </div>
+                        <div class="crud-list">
+                            {% for item in portfolios %}
+                                <article class="crud-row crud-row-media">
+                                    {% if item.get_image_url %}
+                                        <a class="asset-preview" href="{{ item.get_image_url }}" target="_blank" rel="noopener">
+                                            <img src="{{ item.get_image_url }}" alt="{{ item.title }}">
+                                        </a>
+                                    {% endif %}
+                                    <div class="asset-info">
+                                        <strong>{{ item.title }}</strong>
+                                        <small>{{ item.badge }} · {{ item.get_category_display }} · {{ item.date_label }}</small>
+                                    </div>
+                                    <div class="crud-actions">
+                                        <a class="mini-btn" href="?edit_portfolio={{ item.id }}#proyek">Edit</a>
+                                        <form method="post" onsubmit="return confirm('Hapus proyek ini?')">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete_portfolio">
+                                            <input type="hidden" name="item_id" value="{{ item.id }}">
+                                            <button class="delete-button" type="submit" aria-label="Hapus {{ item.title }}">
+                                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </article>
+                            {% empty %}
+                                <div class="empty-state">
+                                    <span class="empty-icon"><svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg></span>
+                                    <strong>Belum ada proyek</strong>
+                                    <p>Tambahkan proyek dari form di samping.</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 5. BLOG -->
+                <section class="library-layout panel-spacer" id="blog-admin">
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">BAGIAN 5 · BLOG</p><h2>{% if editing_blog %}Edit Artikel{% else %}Tambah Artikel Blog{% endif %}</h2></div>
+                            {% if editing_blog %}<a class="text-link" href="{% url 'dashboard' %}#blog-admin">Batal edit</a>{% endif %}
+                        </div>
+                        <form method="post" enctype="multipart/form-data" class="cms-form compact-form">
+                            {% csrf_token %}
+                            <input type="hidden" name="action" value="save_blog">
+                            {% if editing_blog %}<input type="hidden" name="item_id" value="{{ editing_blog.id }}">{% endif %}
+                            <div class="cms-field">
+                                <label for="{{ blog_form.title.id_for_label }}">Judul Artikel</label>
+                                {{ blog_form.title }}
+                            </div>
+                            <div class="cms-grid-2">
+                                <div class="cms-field">
+                                    <label for="{{ blog_form.published_label.id_for_label }}">Tanggal Terbit</label>
+                                    {{ blog_form.published_label }}
+                                </div>
+                                <div class="cms-field">
+                                    <label for="{{ blog_form.position.id_for_label }}">Urutan</label>
+                                    {{ blog_form.position }}
+                                </div>
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ blog_form.external_url.id_for_label }}">Tautan Artikel</label>
+                                {{ blog_form.external_url }}
+                            </div>
+                            <div class="cms-field">
+                                <label for="{{ blog_form.excerpt.id_for_label }}">Ringkasan Artikel</label>
+                                {{ blog_form.excerpt }}
+                            </div>
+                            <div class="cms-upload-box">
+                                <label for="{{ blog_form.image.id_for_label }}">Gambar Sampul (maks. 5 MB)</label>
+                                <input type="file" name="{{ blog_form.image.html_name }}" id="{{ blog_form.image.id_for_label }}" accept="image/*">
+                                {% for error in blog_form.image.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            </div>
+                            <button type="submit" class="button button-primary">{% if editing_blog %}Perbarui Artikel{% else %}Tambah Artikel{% endif %} →</button>
+                        </form>
+                    </div>
+
+                    <div class="section-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">DAFTAR TULISAN</p><h2>Artikel Blog ({{ blogs|length }})</h2></div>
+                        </div>
+                        <div class="crud-list">
+                            {% for post in blogs %}
+                                <article class="crud-row crud-row-media">
+                                    {% if post.get_image_url %}
+                                        <a class="asset-preview" href="{{ post.get_image_url }}" target="_blank" rel="noopener">
+                                            <img src="{{ post.get_image_url }}" alt="{{ post.title }}">
+                                        </a>
+                                    {% endif %}
+                                    <div class="asset-info">
+                                        <strong>{{ post.title }}</strong>
+                                        <small>{{ post.published_label }} · {{ post.external_url }}</small>
+                                    </div>
+                                    <div class="crud-actions">
+                                        <a class="mini-btn" href="?edit_blog={{ post.id }}#blog-admin">Edit</a>
+                                        <form method="post" onsubmit="return confirm('Hapus artikel ini?')">
+                                            {% csrf_token %}
+                                            <input type="hidden" name="action" value="delete_blog">
+                                            <input type="hidden" name="item_id" value="{{ post.id }}">
+                                            <button class="delete-button" type="submit" aria-label="Hapus {{ post.title }}">
+                                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </form>
+                                    </div>
+                                </article>
+                            {% empty %}
+                                <div class="empty-state">
+                                    <span class="empty-icon"><svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 1 1 3 3L7 19l-4 1 1-4Z"/></svg></span>
+                                    <strong>Belum ada artikel</strong>
+                                    <p>Tambahkan artikel blog dari form di samping.</p>
+                                </div>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 6. MENU SITUS -->
+                <section class="section-panel navigation-panel panel-spacer" id="navigation">
+                    <div class="section-heading">
+                        <div>
+                            <p class="eyebrow">KONTROL NAVIGASI</p>
+                            <h2>Menu situs</h2>
+                        </div>
+                        <span class="section-note">Perubahan berlaku langsung di website</span>
+                    </div>
+                    <p class="panel-description">Ubah label, tujuan, dan urutan menu di navbar atas website. Matikan sakelar untuk menyembunyikan tautan.</p>
+                    <form method="post" class="navigation-form">
+                        {% csrf_token %}
+                        <input type="hidden" name="action" value="save_navigation">
+                        {{ navigation_formset.management_form }}
+                        {% if navigation_formset.non_form_errors %}
+                            <div class="field-error">{{ navigation_formset.non_form_errors }}</div>
+                        {% endif %}
+                        <div class="navigation-table-wrap">
+                            <div class="navigation-table-head">
+                                <span>MENU</span><span>TAUTAN KE BAGIAN</span><span>URUTAN</span><span>STATUS</span>
+                            </div>
+                            {% for menu_form in navigation_formset %}
+                                <div class="navigation-row">
+                                    {{ menu_form.id }}
+                                    <div class="menu-field menu-label-field">
+                                        <label class="mobile-menu-label" for="{{ menu_form.label.id_for_label }}">Nama menu</label>
+                                        {{ menu_form.label }}
+                                        {% for error in menu_form.label.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                    </div>
+                                    <div class="menu-field">
+                                        <label class="mobile-menu-label" for="{{ menu_form.section.id_for_label }}">Tautan ke bagian</label>
+                                        {{ menu_form.section }}
+                                        {% for error in menu_form.section.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                    </div>
+                                    <div class="menu-field menu-order-field">
+                                        <label class="mobile-menu-label" for="{{ menu_form.position.id_for_label }}">Urutan</label>
+                                        {{ menu_form.position }}
+                                        {% for error in menu_form.position.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                                    </div>
+                                    <label class="visibility-control" for="{{ menu_form.is_visible.id_for_label }}">
+                                        {{ menu_form.is_visible }}
+                                        <span class="switch-track" aria-hidden="true"></span>
+                                        <span class="visibility-label">{% if menu_form.instance.is_visible %}Aktif{% else %}Tersembunyi{% endif %}</span>
+                                    </label>
+                                </div>
+                            {% endfor %}
+                        </div>
+                        <div class="navigation-footer">
+                            <span>Menu diurutkan dari angka terkecil ke terbesar.</span>
+                            <button type="submit" class="button button-primary">Simpan perubahan →</button>
+                        </div>
+                    </form>
+                </section>
+
+                <!-- 7. FOLDER & PERPUSTAKAAN ASET -->
+                <section class="section-panel panel-spacer" id="folders">
+                    <div class="section-heading">
+                        <div><p class="eyebrow">STRUKTUR MEDIA</p><h2>Folder situs</h2></div>
+                        <span class="section-note">Folder asli ditampilkan sebagai inventaris</span>
+                    </div>
+                    <div class="folder-grid">
+                        {% for folder in folders %}
+                            <article class="folder-card">
+                                <span class="folder-icon" aria-hidden="true">
+                                    <svg viewBox="0 0 24 24"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2Z"/></svg>
+                                </span>
+                                <div class="folder-info"><strong>{{ folder.label }}</strong><small>{{ folder.name }}/</small></div>
+                                <span class="folder-count">{{ folder.file_count }} file</span>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </section>
+
+                <section class="library-layout" id="library">
+                    <div class="section-panel upload-panel" id="upload">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">TAMBAHKAN MEDIA</p><h2>Unggah aset</h2></div>
+                            <span class="upload-icon" aria-hidden="true">
+                                <svg viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                            </span>
+                        </div>
+                        <p class="panel-description">Gambar baru disimpan langsung ke folder situs yang dipilih.</p>
+                        <form method="post" enctype="multipart/form-data" class="upload-form">
+                            {% csrf_token %}
+                            {% if form.non_field_errors %}<div class="field-error">{{ form.non_field_errors }}</div>{% endif %}
+                            <label for="{{ form.title.id_for_label }}">Nama aset</label>
+                            {{ form.title }}
+                            {% for error in form.title.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            <label for="{{ form.folder.id_for_label }}">Simpan ke folder</label>
+                            {{ form.folder }}
+                            {% for error in form.folder.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            <label for="{{ form.image.id_for_label }}" class="file-label">Pilih gambar <small>JPG, PNG, GIF, WEBP · maks. 5 MB</small></label>
+                            {{ form.image }}
+                            {% for error in form.image.errors %}<span class="field-error">{{ error }}</span>{% endfor %}
+                            <button type="submit" name="action" value="upload_asset" class="button button-primary">Simpan aset →</button>
+                        </form>
+                    </div>
+
+                    <div class="section-panel asset-panel">
+                        <div class="section-heading">
+                            <div><p class="eyebrow">MEDIA TERBARU</p><h2>Perpustakaan aset</h2></div>
+                            <a class="text-link" href="{% url 'admin:assets_managedasset_changelist' %}">Kelola semua ↗</a>
+                        </div>
+                        {% if asset_page.object_list %}
+                            <div class="asset-list">
+                                {% for asset in asset_page %}
+                                    <article class="asset-row">
+                                        <a class="asset-preview" href="{{ asset.image.url }}" target="_blank" rel="noopener" title="Buka file {{ asset.image.name }}">
+                                            <img src="{{ asset.image.url }}" alt="{{ asset.title }}">
+                                        </a>
+                                        <div class="asset-info">
+                                            <strong>{{ asset.title }}</strong>
+                                            <small>{{ asset.get_folder_display }} · {{ asset.uploaded_at|date:"d M Y" }}</small>
+                                        </div>
+                                        <form method="post" action="{% url 'delete_asset' asset.id %}" onsubmit="return confirm('Hapus aset ini?')">
+                                            {% csrf_token %}
+                                            <button class="delete-button" type="submit" aria-label="Hapus {{ asset.title }}">
+                                                <svg viewBox="0 0 24 24"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+                                            </button>
+                                        </form>
+                                    </article>
+                                {% endfor %}
+                            </div>
+                            {% if asset_page.has_other_pages %}
+                                <nav class="pagination" aria-label="Halaman aset">
+                                    {% if asset_page.has_previous %}<a href="?page={{ asset_page.previous_page_number }}#library">← Sebelumnya</a>{% endif %}
+                                    <span>{{ asset_page.number }} / {{ asset_page.paginator.num_pages }}</span>
+                                    {% if asset_page.has_next %}<a href="?page={{ asset_page.next_page_number }}#library">Berikutnya →</a>{% endif %}
+                                </nav>
+                            {% endif %}
+                        {% else %}
+                            <div class="empty-state">
+                                <span class="empty-icon"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9.5" r="1.5"/><path d="m21 15-4.5-4.5L7 20"/></svg></span>
+                                <strong>Belum ada aset unggahan</strong>
+                                <p>Gambar yang diunggah akan muncul di sini.</p>
+                            </div>
+                        {% endif %}
+                    </div>
+                </section>
+
+                <footer class="page-footer">© 2026 FA. Admin Workspace <span>Database terhubung · MySQL</span></footer>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        (function () {
+            const sideLinks = document.querySelectorAll('.side-nav .side-link[href^="#"]');
+            const sections = Array.from(sideLinks)
+                .map((link) => document.querySelector(link.getAttribute('href')))
+                .filter(Boolean);
+
+            function setActiveLink(id) {
+                sideLinks.forEach((link) => {
+                    link.classList.toggle('active', link.getAttribute('href') === '#' + id);
+                });
+            }
+
+            sideLinks.forEach((link) => {
+                link.addEventListener('click', () => {
+                    setActiveLink(link.getAttribute('href').slice(1));
+                });
+            });
+
+            if (sections.length) {
+                window.addEventListener('scroll', () => {
+                    const y = window.scrollY + 140;
+                    let current = sections[0].id;
+                    for (const sec of sections) {
+                        if (sec.offsetTop <= y) current = sec.id;
+                    }
+                    setActiveLink(current);
+                }, { passive: true });
+            }
+        })();
+    </script>
+</body>
+</html>
